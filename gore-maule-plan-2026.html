@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Trabajo 2026 — GORE Maule</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f11;
+    --surface: #17171a;
+    --card: #1e1e23;
+    --border: #2a2a32;
+    --accent: #c8f059;
+    --accent2: #5b7fff;
+    --accent3: #ff6b6b;
+    --accent4: #ffd166;
+    --text: #e8e8ef;
+    --muted: #888899;
+    --line1: #c8f059;
+    --line2: #5b7fff;
+    --line3: #ff9f43;
+    --line4: #ee5a24;
+    --line5: #a29bfe;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top:0; z-index:100;
+    background: rgba(15,15,17,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 48px;
+    display: flex; align-items:center; justify-content:space-between;
+  }
+  nav .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  nav .logo span { color: var(--muted); }
+  nav ul {
+    list-style:none; display:flex; gap:32px;
+  }
+  nav ul a {
+    color: var(--muted); text-decoration:none;
+    font-size: 0.8rem; font-weight:400; letter-spacing:0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    padding: 80px 48px 64px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; top:-100px; right:-100px;
+    width:500px; height:500px;
+    background: radial-gradient(circle, rgba(200,240,89,0.06) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero .tag {
+    display:inline-block;
+    background: rgba(200,240,89,0.1);
+    border: 1px solid rgba(200,240,89,0.3);
+    color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing:0.1em;
+    padding: 4px 12px; border-radius:2px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 600;
+    line-height: 1.1;
+    max-width: 700px;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic; font-weight:300;
+    color: var(--accent);
+  }
+  .hero p {
+    color: var(--muted); max-width:580px;
+    font-size: 1rem; line-height:1.8;
+    margin-bottom: 36px;
+  }
+  .hero-meta {
+    display:flex; gap:40px; flex-wrap:wrap;
+  }
+  .hero-meta .meta-item label {
+    display:block; color: var(--muted);
+    font-family:'DM Mono', monospace;
+    font-size:0.65rem; letter-spacing:0.1em;
+    text-transform:uppercase; margin-bottom:4px;
+  }
+  .hero-meta .meta-item span {
+    font-size:0.95rem; font-weight:500;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 64px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header {
+    display:flex; align-items:baseline; gap:16px;
+    margin-bottom: 40px;
+  }
+  .section-header h2 {
+    font-family:'Fraunces', serif;
+    font-size: 1.6rem; font-weight:600;
+  }
+  .section-header .num {
+    font-family:'DM Mono', monospace;
+    font-size:0.7rem; color:var(--muted);
+    letter-spacing:0.1em;
+  }
+
+  /* LINES DE TRABAJO CARDS */
+  .lines-grid {
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap:16px;
+  }
+  .line-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    position:relative; overflow:hidden;
+    transition: border-color 0.25s, transform 0.2s;
+  }
+  .line-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(200,240,89,0.3);
+  }
+  .line-card::before {
+    content:'';
+    position:absolute; top:0; left:0;
+    width:3px; height:100%;
+    border-radius: 8px 0 0 8px;
+  }
+  .line-card:nth-child(1)::before { background: var(--line1); }
+  .line-card:nth-child(2)::before { background: var(--line2); }
+  .line-card:nth-child(3)::before { background: var(--line3); }
+  .line-card:nth-child(4)::before { background: var(--line4); }
+  .line-card:nth-child(5)::before { background: var(--line5); }
+
+  .line-num {
+    font-family:'DM Mono', monospace;
+    font-size:0.65rem; color:var(--muted);
+    letter-spacing:0.1em; margin-bottom:10px;
+    text-transform:uppercase;
+  }
+  .line-card h3 {
+    font-size:1rem; font-weight:600;
+    margin-bottom:12px; line-height:1.3;
+  }
+  .line-card p {
+    color: var(--muted); font-size:0.85rem;
+    line-height:1.7; margin-bottom:16px;
+  }
+  .line-tags {
+    display:flex; flex-wrap:wrap; gap:6px;
+  }
+  .line-tags span {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    font-size:0.7rem; padding:2px 8px; border-radius:2px;
+    color:var(--muted); font-family:'DM Mono', monospace;
+  }
+
+  /* CHECKLIST */
+  .checklist-wrap {
+    display:grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap:20px;
+  }
+  .checklist-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius:8px; padding:24px;
+  }
+  .checklist-group h4 {
+    font-size:0.85rem; font-weight:600;
+    margin-bottom:16px; display:flex; align-items:center; gap:10px;
+  }
+  .dot {
+    width:8px; height:8px; border-radius:50%;
+    display:inline-block; flex-shrink:0;
+  }
+  .d1 { background: var(--line1); }
+  .d2 { background: var(--line2); }
+  .d3 { background: var(--line3); }
+  .d4 { background: var(--line4); }
+  .d5 { background: var(--line5); }
+  .d0 { background: var(--accent4); }
+
+  .task-item {
+    display:flex; align-items:flex-start; gap:12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    cursor:pointer;
+  }
+  .task-item:last-child { border-bottom:none; }
+  .task-item:hover { opacity:0.85; }
+  .task-item input[type="checkbox"] {
+    appearance:none; -webkit-appearance:none;
+    width:16px; height:16px; flex-shrink:0; margin-top:3px;
+    border: 1.5px solid var(--border);
+    border-radius:3px; cursor:pointer;
+    transition: all 0.15s;
+    position:relative;
+  }
+  .task-item input[type="checkbox"]:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .task-item input[type="checkbox"]:checked::after {
+    content:'✓';
+    position:absolute; top:-1px; left:2px;
+    font-size:11px; color:#000; font-weight:700;
+  }
+  .task-item label {
+    font-size:0.85rem; cursor:pointer;
+    line-height:1.5; color: var(--text);
+    transition: color 0.15s;
+  }
+  .task-item input:checked ~ label {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .progress-bar-wrap {
+    margin-top:14px;
+    background: rgba(255,255,255,0.05);
+    border-radius:2px; height:3px; overflow:hidden;
+  }
+  .progress-bar {
+    height:100%; border-radius:2px;
+    background: var(--accent);
+    width:0%; transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-family:'DM Mono', monospace;
+    font-size:0.65rem; color:var(--muted);
+    margin-top:6px; text-align:right;
+  }
+
+  /* ROADMAP */
+  .roadmap {
+    position:relative; padding-top:8px;
+  }
+  .months-header {
+    display:grid;
+    grid-template-columns: 180px repeat(12, 1fr);
+    gap:2px; margin-bottom:4px;
+  }
+  .months-header .empty { }
+  .months-header .month {
+    font-family:'DM Mono', monospace;
+    font-size:0.6rem; color:var(--muted);
+    text-align:center; letter-spacing:0.06em;
+    text-transform:uppercase; padding:4px 0;
+  }
+  .roadmap-row {
+    display:grid;
+    grid-template-columns: 180px repeat(12, 1fr);
+    gap:2px; margin-bottom:6px;
+    align-items:center;
+  }
+  .row-label {
+    font-size:0.78rem; color:var(--text);
+    padding-right:16px; line-height:1.3;
+    display:flex; align-items:center; gap:8px;
+  }
+  .roadmap-cell { height:30px; position:relative; }
+  .roadmap-bar {
+    position:absolute; inset:3px 1px;
+    border-radius:3px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'DM Mono', monospace;
+    font-size:0.6rem; letter-spacing:0.06em;
+    transition: opacity 0.2s;
+    cursor:default;
+  }
+  .roadmap-bar:hover { opacity:0.85; }
+  .bar-r1 { background: rgba(200,240,89,0.25); border:1px solid rgba(200,240,89,0.5); color:var(--line1); }
+  .bar-r2 { background: rgba(91,127,255,0.2); border:1px solid rgba(91,127,255,0.5); color:var(--line2); }
+  .bar-r3 { background: rgba(255,159,67,0.2); border:1px solid rgba(255,159,67,0.5); color:var(--line3); }
+  .bar-r4 { background: rgba(238,90,36,0.2); border:1px solid rgba(238,90,36,0.5); color:var(--line4); }
+  .bar-r5 { background: rgba(162,155,254,0.2); border:1px solid rgba(162,155,254,0.5); color:var(--line5); }
+  .bar-r0 { background: rgba(255,209,102,0.15); border:1px solid rgba(255,209,102,0.4); color:var(--accent4); }
+
+  /* milestone */
+  .milestone {
+    width:12px; height:12px;
+    background: var(--accent);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+  }
+  .roadmap-divider {
+    height:1px; background:var(--border);
+    margin: 16px 0; grid-column:1/-1;
+  }
+
+  /* QUARTER markers */
+  .q-label {
+    font-family:'DM Mono', monospace;
+    font-size:0.6rem; color:rgba(255,255,255,0.2);
+    text-align:center; padding:2px 0;
+    text-transform:uppercase; letter-spacing:0.06em;
+  }
+
+  /* SUMMARY STATS */
+  .stats-row {
+    display:flex; gap:24px; flex-wrap:wrap; margin-bottom:40px;
+  }
+  .stat-box {
+    background:var(--card); border:1px solid var(--border);
+    border-radius:8px; padding:20px 28px;
+    flex:1; min-width:140px;
+  }
+  .stat-box .val {
+    font-family:'Fraunces', serif;
+    font-size:2.2rem; font-weight:600;
+    color:var(--accent); line-height:1;
+    margin-bottom:6px;
+  }
+  .stat-box .lbl {
+    font-size:0.78rem; color:var(--muted);
+  }
+
+  footer {
+    padding:32px 48px;
+    border-top:1px solid var(--border);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  footer p {
+    color:var(--muted); font-size:0.78rem;
+    font-family:'DM Mono', monospace;
+  }
+
+  @media (max-width:768px) {
+    nav { padding:12px 20px; }
+    nav ul { display:none; }
+    .hero, .section { padding:40px 20px; }
+    .roadmap { overflow-x:auto; }
+    .months-header, .roadmap-row { min-width:700px; }
+    footer { padding:24px 20px; flex-direction:column; gap:8px; }
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(16px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .hero h1, .hero p, .hero-meta { animation: fadeUp 0.6s ease both; }
+  .hero p { animation-delay:0.1s; }
+  .hero-meta { animation-delay:0.2s; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">GORE Maule <span>/ Datos &amp; PMO</span></div>
+  <ul>
+    <li><a href="#lineas">Líneas</a></li>
+    <li><a href="#tareas">Tareas</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="tag">Plan de Trabajo · 2026</div>
+  <h1>Servicio de Apoyo<br>Estratégico en <em>Ciencia<br>de Datos</em> y PMO</h1>
+  <p>Acompañamiento especializado para el Gobierno Regional del Maule: Gobierno de Datos, Analítica Avanzada, PMO del Ciclo de Vida, CRM Interno y desarrollo de plataforma institucional propia.</p>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <label>Ejecutor</label>
+      <span>Cristian Rivera</span>
+    </div>
+    <div class="meta-item">
+      <label>Duración</label>
+      <span>Enero — Diciembre 2026</span>
+    </div>
+    <div class="meta-item">
+      <label>Enfoque</label>
+      <span>PMO especializada en datos</span>
+    </div>
+    <div class="meta-item">
+      <label>Plataforma</label>
+      <span>Python · React · BD Institucional</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section" id="overview">
+  <div class="section-header">
+    <span class="num">—</span>
+    <h2>Visión General</h2>
+  </div>
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="val">5</div>
+      <div class="lbl">Líneas de Trabajo</div>
+    </div>
+    <div class="stat-box">
+      <div class="val">5</div>
+      <div class="lbl">Módulos de Plataforma</div>
+    </div>
+    <div class="stat-box">
+      <div class="val">12</div>
+      <div class="lbl">Meses de Ejecución</div>
+    </div>
+    <div class="stat-box">
+      <div class="val">3+</div>
+      <div class="lbl">Divisiones Coordinadas</div>
+    </div>
+    <div class="stat-box">
+      <div class="val">IA</div>
+      <div class="lbl">Componente Transversal</div>
+    </div>
+  </div>
+  <p style="color:var(--muted); max-width:720px; font-size:0.9rem; line-height:1.8;">
+    Este servicio desarrolla y opera una <strong style="color:var(--text);">plataforma institucional propia</strong> del GORE Maule junto con un acompañamiento PMO especializado, integrando cinco líneas de trabajo que cubren desde la gobernanza de datos hasta la coordinación transversal de iniciativas. La plataforma es autónoma, de propiedad institucional total, y compatible con la infraestructura existente.
+  </p>
+</section>
+
+<!-- LINEAS DE TRABAJO -->
+<section class="section" id="lineas">
+  <div class="section-header">
+    <span class="num">01</span>
+    <h2>Líneas de Trabajo</h2>
+  </div>
+  <div class="lines-grid">
+    <div class="line-card">
+      <div class="line-num">L1 — Gobierno de Datos</div>
+      <h3>Implementación Oficial del Gobierno de Datos</h3>
+      <p>Diseño e instalación formal del Marco de Gobierno de Datos institucional: política oficial, roles (Data Owners, Stewards), estándares técnicos, catálogo, diccionario y panel de gobernanza integrado en la plataforma.</p>
+      <div class="line-tags">
+        <span>Política GD</span><span>Catálogo</span><span>Roles</span><span>Calidad</span><span>Aprobación autoridad</span>
+      </div>
+    </div>
+    <div class="line-card">
+      <div class="line-num">L2 — Analítica y Priorización</div>
+      <h3>Analítica Avanzada y Priorización de Proyectos</h3>
+      <p>Dashboards interactivos territoriales, financieros y de ejecución. Motor multicriterio configurable para priorización. Modelos de IA para proyecciones, alertas tempranas y análisis de similitud entre proyectos regionales.</p>
+      <div class="line-tags">
+        <span>Dashboards</span><span>Multicriterio</span><span>Proyecciones IA</span><span>Brechas</span>
+      </div>
+    </div>
+    <div class="line-card">
+      <div class="line-num">L3 — PMO Ciclo de Vida</div>
+      <h3>PMO del Ciclo de Vida de Proyectos</h3>
+      <p>Seguimiento sistemático desde la idea hasta el cierre. Coordinación entre DIPLADE, DIPIR, Finanzas y Control. Algoritmos predictivos para detección temprana de riesgos y reportes ejecutivos automáticos.</p>
+      <div class="line-tags">
+        <span>Trazabilidad</span><span>DIPLADE</span><span>DIPIR</span><span>Reportes</span><span>Predicción</span>
+      </div>
+    </div>
+    <div class="line-card">
+      <div class="line-num">L4 — CRM Interno</div>
+      <h3>CRM Interno de Coordinación</h3>
+      <p>Sistema digital de comunicación interna como módulo nativo de la plataforma. Flujo único de solicitudes, registro de interacciones entre divisiones, seguimiento de tareas y reportes automáticos de actividad.</p>
+      <div class="line-tags">
+        <span>Solicitudes</span><span>Flujo único</span><span>Coordinación</span><span>Reportes auto</span>
+      </div>
+    </div>
+    <div class="line-card">
+      <div class="line-num">L5 — Soporte Transversal</div>
+      <h3>Acompañamiento y Soporte en Ciencia de Datos e IA</h3>
+      <p>Apoyo continuo y flexible a todas las divisiones: análisis bajo demanda, automatización con IA, indicadores y visualizaciones, herramientas predictivas, capacitaciones y talleres de uso responsable de IA.</p>
+      <div class="line-tags">
+        <span>Bajo demanda</span><span>Capacitaciones</span><span>Automatización</span><span>IA responsable</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST DE TAREAS -->
+<section class="section" id="tareas">
+  <div class="section-header">
+    <span class="num">02</span>
+    <h2>Tareas y Seguimiento</h2>
+  </div>
+  <div class="checklist-wrap">
+
+    <!-- PLATAFORMA -->
+    <div class="checklist-group">
+      <h4><span class="dot d0"></span>Plataforma Institucional</h4>
+      <div class="task-item"><input type="checkbox" id="t01"><label for="t01">Diseño de arquitectura técnica (backend Python, frontend React)</label></div>
+      <div class="task-item"><input type="checkbox" id="t02"><label for="t02">Definición de módulos y estructura de datos institucional</label></div>
+      <div class="task-item"><input type="checkbox" id="t03"><label for="t03">Configuración de entorno de desarrollo e infraestructura</label></div>
+      <div class="task-item"><input type="checkbox" id="t04"><label for="t04">Desarrollo de backend y APIs base</label></div>
+      <div class="task-item"><input type="checkbox" id="t05"><label for="t05">Desarrollo de frontend e interfaz principal</label></div>
+      <div class="task-item"><input type="checkbox" id="t06"><label for="t06">Sistema de roles, permisos y autenticación</label></div>
+      <div class="task-item"><input type="checkbox" id="t07"><label for="t07">Sesiones de validación con usuarios institucionales</label></div>
+      <div class="task-item"><input type="checkbox" id="t08"><label for="t08">Transferencia y documentación técnica final</label></div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="pb-p"></div></div>
+      <div class="progress-label" id="pl-p">0 / 8 tareas</div>
+    </div>
+
+    <!-- L1 -->
+    <div class="checklist-group">
+      <h4><span class="dot d1"></span>L1 — Gobierno de Datos</h4>
+      <div class="task-item"><input type="checkbox" id="t11"><label for="t11">Diagnóstico del estado actual de datos en el GORE</label></div>
+      <div class="task-item"><input type="checkbox" id="t12"><label for="t12">Elaboración de la Política Institucional de Gobierno de Datos</label></div>
+      <div class="task-item"><input type="checkbox" id="t13"><label for="t13">Definición de roles: Data Owners, Stewards, Mesa de Datos</label></div>
+      <div class="task-item"><input type="checkbox" id="t14"><label for="t14">Diseño del Catálogo y Diccionario Institucional de Datos</label></div>
+      <div class="task-item"><input type="checkbox" id="t15"><label for="t15">Estándares de calidad, validación y seguridad</label></div>
+      <div class="task-item"><input type="checkbox" id="t16"><label for="t16">Incorporación del módulo en la plataforma</label></div>
+      <div class="task-item"><input type="checkbox" id="t17"><label for="t17">Paquete documental para aprobación oficial de autoridad</label></div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="pb-1"></div></div>
+      <div class="progress-label" id="pl-1">0 / 7 tareas</div>
+    </div>
+
+    <!-- L2 -->
+    <div class="checklist-group">
+      <h4><span class="dot d2"></span>L2 — Analítica y Priorización</h4>
+      <div class="task-item"><input type="checkbox" id="t21"><label for="t21">Levantamiento de fuentes de datos disponibles</label></div>
+      <div class="task-item"><input type="checkbox" id="t22"><label for="t22">Diseño y construcción de dashboards territoriales</label></div>
+      <div class="task-item"><input type="checkbox" id="t23"><label for="t23">Dashboards financieros y de ejecución</label></div>
+      <div class="task-item"><input type="checkbox" id="t24"><label for="t24">Motor de priorización multicriterio configurable</label></div>
+      <div class="task-item"><input type="checkbox" id="t25"><label for="t25">Análisis de brechas y comportamiento histórico</label></div>
+      <div class="task-item"><input type="checkbox" id="t26"><label for="t26">Modelos de IA para proyecciones y alertas tempranas</label></div>
+      <div class="task-item"><input type="checkbox" id="t27"><label for="t27">Integración de datos en la plataforma institucional</label></div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="pb-2"></div></div>
+      <div class="progress-label" id="pl-2">0 / 7 tareas</div>
+    </div>
+
+    <!-- L3 -->
+    <div class="checklist-group">
+      <h4><span class="dot d3"></span>L3 — PMO Ciclo de Vida</h4>
+      <div class="task-item"><input type="checkbox" id="t31"><label for="t31">Definición del estándar único de ciclo de vida</label></div>
+      <div class="task-item"><input type="checkbox" id="t32"><label for="t32">Mapeo de flujos entre DIPLADE, DIPIR, Finanzas y Control</label></div>
+      <div class="task-item"><input type="checkbox" id="t33"><label for="t33">Trazabilidad completa: idea → diseño → ejecución → cierre</label></div>
+      <div class="task-item"><input type="checkbox" id="t34"><label for="t34">Algoritmos predictivos para detección de riesgos</label></div>
+      <div class="task-item"><input type="checkbox" id="t35"><label for="t35">Módulo PMO en la plataforma institucional</label></div>
+      <div class="task-item"><input type="checkbox" id="t36"><label for="t36">Plantillas de reportes ejecutivos automáticos</label></div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="pb-3"></div></div>
+      <div class="progress-label" id="pl-3">0 / 6 tareas</div>
+    </div>
+
+    <!-- L4 -->
+    <div class="checklist-group">
+      <h4><span class="dot d4"></span>L4 — CRM Interno</h4>
+      <div class="task-item"><input type="checkbox" id="t41"><label for="t41">Diseño del flujo único de solicitudes internas</label></div>
+      <div class="task-item"><input type="checkbox" id="t42"><label for="t42">Desarrollo del módulo CRM nativo en la plataforma</label></div>
+      <div class="task-item"><input type="checkbox" id="t43"><label for="t43">Registro de interacciones entre divisiones</label></div>
+      <div class="task-item"><input type="checkbox" id="t44"><label for="t44">Sistema de seguimiento de tareas y responsables</label></div>
+      <div class="task-item"><input type="checkbox" id="t45"><label for="t45">Reportes automáticos de actividad</label></div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="pb-4"></div></div>
+      <div class="progress-label" id="pl-4">0 / 5 tareas</div>
+    </div>
+
+    <!-- L5 -->
+    <div class="checklist-group">
+      <h4><span class="dot d5"></span>L5 — Soporte Transversal</h4>
+      <div class="task-item"><input type="checkbox" id="t51"><label for="t51">Plan de capacitaciones en ciencia de datos e IA</label></div>
+      <div class="task-item"><input type="checkbox" id="t52"><label for="t52">Talleres de uso responsable de IA (ciclo 2026)</label></div>
+      <div class="task-item"><input type="checkbox" id="t53"><label for="t53">Análisis bajo demanda para divisiones</label></div>
+      <div class="task-item"><input type="checkbox" id="t54"><label for="t54">Automatización de procesos con modelos simples de IA</label></div>
+      <div class="task-item"><input type="checkbox" id="t55"><label for="t55">Integración de nuevas fuentes de información</label></div>
+      <div class="task-item"><input type="checkbox" id="t56"><label for="t56">Herramientas predictivas para ejecución presupuestaria</label></div>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="pb-5"></div></div>
+      <div class="progress-label" id="pl-5">0 / 6 tareas</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section" id="roadmap">
+  <div class="section-header">
+    <span class="num">03</span>
+    <h2>Roadmap 2026</h2>
+  </div>
+
+  <div class="roadmap" style="overflow-x:auto;">
+    <div style="min-width:900px;">
+      <!-- Header meses -->
+      <div class="months-header">
+        <div class="empty"></div>
+        <div class="month">Ene</div>
+        <div class="month">Feb</div>
+        <div class="month">Mar</div>
+        <div class="month">Abr</div>
+        <div class="month">May</div>
+        <div class="month">Jun</div>
+        <div class="month">Jul</div>
+        <div class="month">Ago</div>
+        <div class="month">Sep</div>
+        <div class="month">Oct</div>
+        <div class="month">Nov</div>
+        <div class="month">Dic</div>
+      </div>
+
+      <!-- Plataforma -->
+      <div class="roadmap-row">
+        <div class="row-label"><span class="dot d0"></span>Plataforma Base</div>
+        <div class="roadmap-cell" style="grid-column:2/5"><div class="roadmap-bar bar-r0">Arquitectura & Dev</div></div>
+        <div class="roadmap-cell" style="grid-column:5/7"><div class="roadmap-bar bar-r0">Módulos v1</div></div>
+        <div class="roadmap-cell" style="grid-column:7/9"><div class="roadmap-bar bar-r0">Integración</div></div>
+        <div class="roadmap-cell" style="grid-column:9/11"><div class="roadmap-bar bar-r0">Testing</div></div>
+        <div class="roadmap-cell" style="grid-column:11/13"><div class="roadmap-bar bar-r0">Iteraciones</div></div>
+        <div class="roadmap-cell" style="grid-column:13/14"><div class="roadmap-cell"><div class="milestone"></div></div></div>
+      </div>
+
+      <!-- L1 -->
+      <div class="roadmap-row">
+        <div class="row-label"><span class="dot d1"></span>L1 · Gobierno de Datos</div>
+        <div class="roadmap-cell" style="grid-column:2/4"><div class="roadmap-bar bar-r1">Diagnóstico</div></div>
+        <div class="roadmap-cell" style="grid-column:4/7"><div class="roadmap-bar bar-r1">Política & Roles</div></div>
+        <div class="roadmap-cell" style="grid-column:7/9"><div class="roadmap-bar bar-r1">Catálogo & Dict.</div></div>
+        <div class="roadmap-cell" style="grid-column:9/11"><div class="roadmap-bar bar-r1">Aprobación</div></div>
+        <div class="roadmap-cell" style="grid-column:11/14"><div class="roadmap-bar bar-r1">Operación</div></div>
+      </div>
+
+      <!-- L2 -->
+      <div class="roadmap-row">
+        <div class="row-label"><span class="dot d2"></span>L2 · Analítica & Priorización</div>
+        <div class="roadmap-cell" style="grid-column:2/4"><div class="roadmap-bar bar-r2">Levantamiento</div></div>
+        <div class="roadmap-cell" style="grid-column:4/7"><div class="roadmap-bar bar-r2">Dashboards v1</div></div>
+        <div class="roadmap-cell" style="grid-column:7/9"><div class="roadmap-bar bar-r2">Motor multicriterio</div></div>
+        <div class="roadmap-cell" style="grid-column:9/11"><div class="roadmap-bar bar-r2">Modelos IA</div></div>
+        <div class="roadmap-cell" style="grid-column:11/14"><div class="roadmap-bar bar-r2">Refinamiento</div></div>
+      </div>
+
+      <!-- L3 -->
+      <div class="roadmap-row">
+        <div class="row-label"><span class="dot d3"></span>L3 · PMO Ciclo de Vida</div>
+        <div class="roadmap-cell" style="grid-column:2/5"><div class="roadmap-bar bar-r3">Estándar ciclo vida</div></div>
+        <div class="roadmap-cell" style="grid-column:5/8"><div class="roadmap-bar bar-r3">Trazabilidad</div></div>
+        <div class="roadmap-cell" style="grid-column:8/11"><div class="roadmap-bar bar-r3">Predictivos & alertas</div></div>
+        <div class="roadmap-cell" style="grid-column:11/14"><div class="roadmap-bar bar-r3">Reportes auto</div></div>
+      </div>
+
+      <!-- L4 -->
+      <div class="roadmap-row">
+        <div class="row-label"><span class="dot d4"></span>L4 · CRM Interno</div>
+        <div class="roadmap-cell" style="grid-column:2/4"><div class="roadmap-bar bar-r4">Diseño flujos</div></div>
+        <div class="roadmap-cell" style="grid-column:4/7"><div class="roadmap-bar bar-r4">Desarrollo módulo</div></div>
+        <div class="roadmap-cell" style="grid-column:7/9"><div class="roadmap-bar bar-r4">Piloto</div></div>
+        <div class="roadmap-cell" style="grid-column:9/14"><div class="roadmap-bar bar-r4">Operación continua</div></div>
+      </div>
+
+      <!-- L5 -->
+      <div class="roadmap-row">
+        <div class="row-label"><span class="dot d5"></span>L5 · Soporte Transversal</div>
+        <div class="roadmap-cell" style="grid-column:2/14"><div class="roadmap-bar bar-r5">Soporte continuo — bajo demanda — capacitaciones — IA</div></div>
+      </div>
+
+      <!-- Hitos -->
+      <div style="height:24px; grid-column:1/-1;"></div>
+      <div class="months-header" style="margin-bottom:8px;">
+        <div style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;">HITOS CLAVE</div>
+        <div class="q-label" style="grid-column:2/5">Q1</div>
+        <div class="q-label" style="grid-column:5/8">Q2</div>
+        <div class="q-label" style="grid-column:8/11">Q3</div>
+        <div class="q-label" style="grid-column:11/14">Q4</div>
+      </div>
+      <div class="roadmap-row">
+        <div class="row-label" style="color:var(--muted); font-size:0.72rem;">Hitos</div>
+        <div class="roadmap-cell" style="grid-column:4/5"><div style="position:relative;height:100%;display:flex;align-items:center;justify-content:center;"><div class="milestone"></div></div></div>
+        <div class="roadmap-cell" style="grid-column:7/8"><div style="position:relative;height:100%;display:flex;align-items:center;justify-content:center;"><div class="milestone"></div></div></div>
+        <div class="roadmap-cell" style="grid-column:10/11"><div style="position:relative;height:100%;display:flex;align-items:center;justify-content:center;"><div class="milestone"></div></div></div>
+        <div class="roadmap-cell" style="grid-column:13/14"><div style="position:relative;height:100%;display:flex;align-items:center;justify-content:center;"><div class="milestone"></div></div></div>
+      </div>
+      <div style="display:flex; gap:32px; flex-wrap:wrap; margin-top:16px; padding-left:180px;">
+        <span style="font-size:0.72rem; color:var(--muted); display:flex;align-items:center;gap:8px;"><div class="milestone" style="position:relative;transform:none;width:10px;height:10px;"></div>Mar: Plataforma v1 + GD Draft</span>
+        <span style="font-size:0.72rem; color:var(--muted); display:flex;align-items:center;gap:8px;"><div class="milestone" style="position:relative;transform:none;width:10px;height:10px;"></div>Jun: GD Aprobado + Dashboards</span>
+        <span style="font-size:0.72rem; color:var(--muted); display:flex;align-items:center;gap:8px;"><div class="milestone" style="position:relative;transform:none;width:10px;height:10px;"></div>Sep: Modelos IA + PMO operativa</span>
+        <span style="font-size:0.72rem; color:var(--muted); display:flex;align-items:center;gap:8px;"><div class="milestone" style="position:relative;transform:none;width:10px;height:10px;"></div>Dic: Plataforma completa + cierre</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>GORE Maule · Plan de Trabajo 2026 · Cristian Rivera</p>
+  <p>Gobierno de Datos · Analítica · PMO · CRM · IA</p>
+</footer>
+
+<script>
+// Checklist progress logic
+const groups = [
+  { prefix: 'p', total: 8, barId: 'pb-p', labelId: 'pl-p' },
+  { prefix: '1', total: 7, barId: 'pb-1', labelId: 'pl-1' },
+  { prefix: '2', total: 7, barId: 'pb-2', labelId: 'pl-2' },
+  { prefix: '3', total: 6, barId: 'pb-3', labelId: 'pl-3' },
+  { prefix: '4', total: 5, barId: 'pb-4', labelId: 'pl-4' },
+  { prefix: '5', total: 6, barId: 'pb-5', labelId: 'pl-5' },
+];
+
+function updateProgress(prefix, total, barId, labelId) {
+  let checked = 0;
+  for (let i = 1; i <= total; i++) {
+    const id = 't' + prefix + i;
+    const el = document.getElementById(id);
+    if (el && el.checked) checked++;
+  }
+  const pct = total > 0 ? (checked / total) * 100 : 0;
+  document.getElementById(barId).style.width = pct + '%';
+  document.getElementById(labelId).textContent = checked + ' / ' + total + ' tareas';
+}
+
+// Load saved state
+function loadState() {
+  const all = document.querySelectorAll('input[type="checkbox"]');
+  all.forEach(cb => {
+    const saved = localStorage.getItem('task_' + cb.id);
+    if (saved === 'true') cb.checked = true;
+  });
+}
+
+// Save state on change
+document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+  cb.addEventListener('change', () => {
+    localStorage.setItem('task_' + cb.id, cb.checked);
+    groups.forEach(g => updateProgress(g.prefix, g.total, g.barId, g.labelId));
+  });
+});
+
+// Init
+loadState();
+groups.forEach(g => updateProgress(g.prefix, g.total, g.barId, g.labelId));
+</script>
+</body>
+</html>
